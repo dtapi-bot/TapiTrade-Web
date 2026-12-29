@@ -1,0 +1,94 @@
+/* ==========================================================================
+   TapiTrade — thème « nuit et or » des outils (Budget, Simulateur, Analytics)
+   À charger EN DERNIER : ne change que les couleurs, les polices et le relief.
+   Les couleurs de signal (vert, orange, rouge) ne sont pas modifiées.
+   Le même fichier existe dans TapiTrade-Web et dans tapitrade-analytics.
+   ========================================================================== */
+:root {
+  --or: #ecd091; --or-fort: #fff6e0; --or-ligne: rgba(236, 208, 145, 0.42); --or-fin: rgba(236, 208, 145, 0.22); --or-voile: rgba(236, 208, 145, 0.1);
+  --bleu-doux: #a6b9e4; --nuit: #081024; --serif: "Newsreader", Georgia, serif;
+
+  /* Noms utilisés par Budget et le Simulateur */
+  --bg: #040c1a; --surface: #091428; --elevated: #0e1d35;
+  --brand: #ecd091; --brand-dim: rgba(236, 208, 145, 0.1); --blue: #a6b9e4;
+  --gold: #ecd091; --gold-dim: rgba(236, 208, 145, 0.09);
+  --text: #f4f6fc; --text-dim: #c3cbdf; --text-muted: #97a3c0;
+  --border: rgba(190, 206, 240, 0.14); --border-blue: rgba(236, 208, 145, 0.22);
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  /* Noms utilisés par Analytics */
+  --color-primary: #ecd091; --color-primary-dim: rgba(236, 208, 145, 0.1);
+  --color-bg: #040c1a; --color-bg-surface: #091428; --color-surface: #091428; --color-bg-elevated: #0e1d35;
+  --color-text: #f4f6fc; --color-text-dim: #c3cbdf; --color-gold: #ecd091; --color-border: rgba(190, 206, 240, 0.14);
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Fond d'origine des outils conservé (choix de Dany) : presque noir, lueur en haut, trame de points */
+
+/* Barres fixes */
+.site-header, body > header { background: rgba(4, 12, 26, 0.92); }
+.app-footer, .site-footer { background: rgba(4, 12, 26, 0.96); }
+
+/* Titres */
+h1, .app-title, .hero h1, .pedagogy-card h2, .company-identity h2, .watchlist-intro h2, .screener-intro h2, .auth-title, .pro-title {
+  font-family: var(--serif); font-weight: 400; letter-spacing: -0.012em; line-height: 1.15;
+}
+.wrap > h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
+.app-title { font-size: clamp(2rem, 4.6vw, 2.9rem); }
+.hero h1 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); text-wrap: balance; }
+.hero h1 .blue { white-space: normal; }
+.pedagogy-card h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
+.company-identity h2, .watchlist-intro h2, .screener-intro h2 { font-size: 1.9rem; }
+.auth-title, .pro-title { font-size: 1.9rem; }
+.sc-value, .card-featured .card-value, .tapitrade-score-value, .pro-price .amount { font-family: var(--serif); font-weight: 400 !important; letter-spacing: -0.01em; }
+
+/* Blocs */
+.panel, .form-card, .auth-card, .pro-card { background: var(--surface); border-color: var(--or-fin); border-radius: 22px; }
+.result-card.card-featured, .tapitrade-score { background: linear-gradient(170deg, #12203c, #091428 70%); border-color: var(--or-ligne); }
+.pedagogy-card { background: var(--surface); }
+.ref-row.highlight { background: var(--or-voile); }
+.salary-input-row input, .cat-input-row input, select, .form-card input[type="number"], .auth-input, .pro-input, .search-input { background-color: #101b38; }
+select option { background: #101b38; }
+.epargne-input-row input { border-color: var(--or-ligne); background: var(--or-voile); }
+.target-badge { background: #101b38; }
+.search-input:focus { box-shadow: 0 0 0 3px rgba(236, 208, 145, 0.16); }
+
+/* Boutons d'action : nuit, contour et texte dorés */
+.sim-cta-btn, .cta-card .cta-btn, .workshop-cta-btn, .btn-simulate, .password-submit-btn, .btn-primary, .feedback-submit, .feedback-fab, .auth-btn, .pro-btn {
+  background: var(--nuit); color: var(--or); border: 1px solid rgba(236, 208, 145, 0.72); border-radius: 999px;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.sim-cta-btn:hover, .cta-card .cta-btn:hover, .workshop-cta-btn:hover, .btn-simulate:hover, .password-submit-btn:hover, .btn-primary:hover, .feedback-submit:hover, .feedback-fab:hover, .auth-btn:hover, .pro-btn:hover {
+  background: #17233f; color: var(--or-fort); border-color: var(--or); opacity: 1;
+}
+.auth-btn:disabled, .pro-btn:disabled, .password-submit-btn:disabled { opacity: 0.5; }
+/* Suppression de compte : reste rouge, texte blanc */
+.password-submit-btn[style] { color: #fff; border-color: transparent; }
+.swing-tv-link:hover { background: var(--or); color: var(--nuit); }
+
+/* Choix actifs : aplat doré, texte nuit */
+.dur-btn.active, .grade-chip.active, .lang-switch button.active, .auth-lang-switch button.active, .pro-lang-switch button.active, .feedback-score-btn.active {
+  background: var(--or); border-color: var(--or); color: var(--nuit);
+}
+.dur-btn { background: #101b38; }
+
+/* Accents écrits en dur dans les feuilles d'Analytics */
+.accent, .footer-accent, .market-news-block h3, .market-news-item a:hover, .feedback-score-btn:hover { color: var(--or); }
+.feedback-score-btn:hover, .feedback-textarea:focus, .unsub-input:focus { border-color: var(--or); }
+.feedback-fab { box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.9); }
+.rate-suffix, .site-header-nav a, .header-nav a { white-space: nowrap; }
+
+/* Étiquettes */
+.ticker-badge, .card-grade, .hero-score-grade { background: rgba(236, 208, 145, 0.13); color: var(--or); }
+.badge-bon, .badge-grade-b { background: rgba(166, 185, 228, 0.16); color: var(--bleu-doux); }
+.auth-badge { background: var(--or-voile); border-color: var(--or-ligne); color: var(--or); }
+.auth-note { background: var(--or-voile); border-color: var(--or-fin); }
+.pro-plan:hover { border-color: var(--or-ligne); }
+.pro-plan.selected { background: var(--or-voile); }
+
+/* Deux séries à distinguer : investi en bleu doux, valeur en or */
+.td-invested, .summary-val.blue { color: var(--bleu-doux); }
+.hero-52w-fill, .screener-52w-fill, .watchlist-52w-fill { background: #7f98c9; }
+.hero-52w-dot { box-shadow: 0 0 0 1.5px #7f98c9; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }

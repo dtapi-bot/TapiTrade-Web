@@ -275,6 +275,8 @@
     .cat-label { font-size: 12px; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/outils.css">
 </head>
 <body>
 
@@ -418,7 +420,7 @@
 
       <div class="cta-card" id="ctaCard">
         <div class="cta-text" id="ctaText"></div>
-        <a href="index.html#offers" class="cta-btn" id="ctaBtn">Découvrir la Masterclass gratuite →</a>
+        <a href="index.html#community" class="cta-btn" id="ctaBtn">Rejoindre la communauté →</a>
       </div>
     </div>
 
@@ -478,10 +480,10 @@ const I18N = {
     red_note_nonzero: (pct, manque) =>
       `Ton épargne (${pct}%) est largement en dessous du minimum recommandé de 15% — il manque ${manque} pour l'atteindre.`,
     cta_green: "Ta discipline financière est solide — tu es prêt(e) à structurer un vrai plan d'investissement. Le Workshop TapiTrade t'accompagne pour investir avec méthode et conviction.",
-    cta_yellow: "Tu as déjà de bons réflexes, mais pas encore une discipline assez solide pour investir sereinement sur le long terme. La Masterclass gratuite TapiTrade t'aide à structurer tes finances avant d'investir.",
-    cta_red: "Tu n'as pas encore de discipline d'épargne — c'est le point de départ de tout investissement. La Masterclass gratuite TapiTrade t'aide à comprendre pourquoi et comment commencer.",
+    cta_yellow: "Tu as déjà de bons réflexes, mais pas encore une discipline assez solide pour investir sereinement sur le long terme. Rejoins la communauté TapiTrade sur Discord : analyses et partages gratuits pour apprendre à structurer tes finances avant d'investir.",
+    cta_red: "Tu n'as pas encore de discipline d'épargne — c'est le point de départ de tout investissement. Rejoins la communauté TapiTrade sur Discord : analyses et partages gratuits pour comprendre pourquoi et comment commencer.",
     cta_btn_workshop: "Découvrir le Workshop →",
-    cta_btn_masterclass: "Découvrir la Masterclass gratuite →",
+    cta_btn_community: "Rejoindre la communauté →",
   },
   en: {
     tag: "Free tool · No data stored",
@@ -527,10 +529,10 @@ const I18N = {
     red_note_nonzero: (pct, manque) =>
       `Your savings (${pct}%) are well below the recommended minimum of 15% — you need ${manque} more to reach it.`,
     cta_green: "Your financial discipline is solid — you're ready to build a real investment plan. The English-language Workshop is coming soon — for now, sessions run in French.",
-    cta_yellow: "You already have good instincts, but not yet enough discipline to invest confidently long-term. The English-language free Masterclass is coming soon — for now, sessions run in French.",
-    cta_red: "You don't have a savings discipline yet — that's the starting point for any investing. The English-language free Masterclass is coming soon — for now, sessions run in French.",
+    cta_yellow: "You already have good instincts, but not yet enough discipline to invest confidently long-term. The TapiTrade community currently runs in French.",
+    cta_red: "You don't have a savings discipline yet — that's the starting point for any investing. The TapiTrade community currently runs in French.",
     cta_btn_workshop: "Discover the Workshop →",
-    cta_btn_masterclass: "Discover the free Masterclass →",
+    cta_btn_community: "Join the community →",
   },
 };
 
@@ -756,8 +758,8 @@ function calc() {
   ctaCard.classList.add('show');
 
   // Paliers : vert >=15% (et budget qui tient) -> Workshop
-  //           jaune 8-15% (ou vert mais budget qui ne tient pas) -> Masterclass
-  //           rouge <8% -> Masterclass
+  //           jaune 8-15% (ou vert mais budget qui ne tient pas) -> Communauté
+  //           rouge <8% -> Communauté
   let tier;
   if (epargnePct >= SAVINGS_MIN) {
     tier = reste >= 0 ? 'green' : 'yellow';
@@ -774,7 +776,7 @@ function calc() {
     lastTier = tier;
   }
 
-  // Le Workshop et la Masterclass n'existent pour l'instant qu'en francais
+  // Le Workshop et la communauté n'existent pour l'instant qu'en francais
   // (site principal non traduit) — en anglais, le CTA final annonce "coming
   // soon" et le bouton est masque plutot que de renvoyer un visiteur
   // anglophone vers une page francaise (meme choix que sur le Simulateur).
@@ -786,7 +788,7 @@ function calc() {
     savingsNote.textContent = t('green_note')(epargnePct.toFixed(1), epargnePct >= SAVINGS_TARGET, fmtEuro(reste));
     ctaText.textContent = t('cta_green');
     ctaBtn.textContent = t('cta_btn_workshop');
-    ctaBtn.href = 'index.html#workshop-offer';
+    ctaBtn.href = 'index.html#offers';
   } else if (tier === 'yellow') {
     savingsCard.className = 'savings-card warn amber';
     if (epargnePct >= SAVINGS_MIN && reste < 0) {
@@ -797,8 +799,8 @@ function calc() {
       savingsNote.textContent = t('yellow_note_b')(epargnePct.toFixed(1));
     }
     ctaText.textContent = t('cta_yellow');
-    ctaBtn.textContent = t('cta_btn_masterclass');
-    ctaBtn.href = 'index.html#masterclass-offer';
+    ctaBtn.textContent = t('cta_btn_community');
+    ctaBtn.href = 'index.html#community';
   } else {
     savingsCard.className = 'savings-card warn';
     if (epargne === 0) {
@@ -810,8 +812,8 @@ function calc() {
       savingsNote.textContent = t('red_note_nonzero')(epargnePct.toFixed(1), fmtEuro(manque));
     }
     ctaText.textContent = t('cta_red');
-    ctaBtn.textContent = t('cta_btn_masterclass');
-    ctaBtn.href = 'index.html#masterclass-offer';
+    ctaBtn.textContent = t('cta_btn_community');
+    ctaBtn.href = 'index.html#community';
   }
 }
 
@@ -826,7 +828,7 @@ document.getElementById('ctaBtn').addEventListener('click', function() {
   const tier = card.classList.contains('ok') ? 'green'
     : card.classList.contains('amber') ? 'yellow'
     : 'red';
-  const destination = this.href.includes('workshop-offer') ? 'Workshop' : 'Masterclass';
+  const destination = this.href.includes('#offers') ? 'Workshop' : 'Communaute';
   plausible('CTA Click', { props: { tier: tier, destination: destination } });
 });
 
