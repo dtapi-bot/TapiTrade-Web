@@ -369,7 +369,8 @@ html:has(.sitehead) { scroll-padding-top: calc(var(--header-h) + var(--topbar-h)
     linear-gradient(180deg, #24437f, #1c3769 55%, #172e5a);}
 .shaft .ic svg { width: 32px; height: 32px; }
 .shaft .nm { margin-top: 16px; font-weight: 600; font-size: 17.5px; line-height: 1.2; }
-.shaft .q { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 17.5px; line-height: 1.28; color: #dbe7ff; }
+.shaft .q { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 17.5px; line-height: 1.28; color: var(--pro); }
+.col.is-off .shaft .q { color: inherit; }
 .col:hover .shaft { box-shadow: 0 0 40px -4px rgba(110, 160, 255, 0.28); }
 .col.is-off .shaft { opacity: 0.5; transform: translateY(26%) ; background: linear-gradient(180deg, #1a2f60, #12234b); box-shadow: none; color: #a9bbe0; }
 .ground { position: relative; z-index: 2; height: 12px; margin: 0 -22px; border-radius: 6px; background: linear-gradient(180deg, #2b4d8d, #1a3363); box-shadow: 0 30px 60px 0 rgba(60, 120, 255, 0.12); }
@@ -714,7 +715,7 @@ figure.q .stars { position: absolute; top: 22px; right: 20px; font-size: 11px; l
   .pillar-notes article { scroll-margin-top: 160px; }
   .pillar-notes h3, .pillar-notes .q { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
   .pillar-notes h3 { font-weight: 600; font-size: 17.5px; color: #fff; }
-  .pillar-notes .q { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--volt-pale); }
+  .pillar-notes .q { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--pro); }
   .pillar-notes p + p { margin-top: 4px; }
 }
 @media (max-width: 760px) {
