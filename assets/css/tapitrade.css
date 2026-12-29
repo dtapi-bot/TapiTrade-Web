@@ -203,10 +203,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
 }
 .tools.is-open .tools-menu { opacity: 1; visibility: visible; transform: none; }
-.tools-menu a { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px; border-radius: 10px; transition: background 0.2s; }
+.tools-menu a { display: block; padding: 12px; border-radius: 10px; transition: background 0.2s; }
 .tools-menu a:hover { background: var(--night-3); }
-.tools-menu .step { font-family: var(--mono); font-size: 12px; color: var(--volt-pale); padding-top: 2px; }
-.tools-menu b { display: block; font-size: 15px; color: #fff; font-weight: 600; }
+.tools-menu b { display: block; font-size: 15px; color: var(--pro); font-weight: 600; }
 .tools-menu small { display: block; font-size: 13px; color: var(--on-night-mute); line-height: 1.45; margin-top: 2px; }
 .tools-menu .sep { height: 1px; background: var(--night-line); margin: 6px 12px; }
 .tools-menu .foot { padding: 10px 12px 6px; font-size: 12px; color: var(--on-night-mute); }
@@ -234,7 +233,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mobile-menu nav a span { font-family: var(--mono); font-size: 12px; color: var(--on-night-mute); }
 .mobile-menu .m-tools { margin-top: 30px; display: grid; gap: 10px; }
 .mobile-menu .m-tools a { padding: 14px 16px; border: 1px solid var(--night-line-strong); border-radius: 12px; display: flex; justify-content: space-between; color: var(--on-night-soft); }
-.mobile-menu .m-tools a b { color: #fff; font-weight: 600; }
+.mobile-menu .m-tools a b { color: var(--pro); font-weight: 600; }
 .mobile-menu .btn { width: 100%; margin-top: 26px; }
 
 /* --------------------------------------------------------------------------
@@ -440,6 +439,7 @@ html:has(.sitehead) { scroll-padding-top: calc(var(--header-h) + var(--topbar-h)
   font-family: var(--serif); font-variation-settings: "opsz" 48; font-size: 28px; line-height: 1; color: var(--pro); background: var(--pro-round);
   box-shadow: inset 0 0 0 1.5px rgba(236, 208, 145, 0.72), 0 0 0 9px #0c1d44;
 }
+.station .node svg { width: 32px; height: 32px; }
 .mini { width: 100%; max-width: 250px; }
 .mini svg { width: 100%; height: auto; }
 .g-soft rect { fill: rgba(207, 211, 223, 0.2); }
