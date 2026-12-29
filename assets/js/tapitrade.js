@@ -146,6 +146,11 @@
   });
   if (next) next.el.classList.add("is-next");
   else if (list) { var empty = doc.getElementById("zoom-empty"); if (empty) empty.hidden = false; }
+  /* Bande défilante : la date du prochain Zoom suit la liste des événements */
+  doc.querySelectorAll(".zoom-next").forEach(function (el) {
+    var d = next && new Date(next.at);
+    el.textContent = "Prochain Zoom mensuel " + (d ? "le " + (d.getDate() === 1 ? "1er" : d.getDate()) + " " + d.toLocaleDateString("fr-FR", { month: "long" }) : "bientôt annoncé");
+  });
 
   /* ------------------------------------------------------------------
      Hero : six piliers en orbite autour de TapiTrade

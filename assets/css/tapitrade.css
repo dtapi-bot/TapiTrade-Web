@@ -252,13 +252,20 @@ html:has(.sitehead) { scroll-padding-top: calc(var(--header-h) + var(--topbar-h)
   font-weight: 600; color: #fff; background: #10224d; box-shadow: 14px 0 18px #10224d;
 }
 .ticker-view { flex: 1; min-width: 0; overflow: hidden; }
-.ticker-track { display: flex; width: max-content; animation: ticker 76s linear infinite; }
+.ticker-track { display: flex; width: max-content; animation: ticker 150s linear infinite; }
 .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
 .ticker-group { flex: 0 0 auto; display: flex; }
-.ticker-group a { display: inline-flex; gap: 9px; align-items: center; padding: 0 34px; line-height: var(--topbar-h); white-space: nowrap; }
-.ticker-group a b { color: #fff; font-weight: 600; }
+.ticker-group a, .ticker-group .msg { display: inline-flex; gap: 9px; align-items: center; padding: 0 34px; line-height: var(--topbar-h); white-space: nowrap; }
+.ticker-group b { color: var(--pro); font-weight: 600; }
 .ticker-group a .go { color: var(--volt-pale); font-weight: 600; }
 .ticker-group a:hover .go { color: #fff; }
+.ticker .ticker-kicker { color: var(--pro); }
+/* Mis en avant en or dans l'en-tête : Workshop et Outils ; la communauté reste en blanc */
+.nav > a.is-gold, .nav > a.is-gold.is-active, .mobile-menu nav a.is-gold { color: var(--pro); }
+.header .tools-toggle { color: var(--pro); border-color: rgba(236, 208, 145, 0.72); }
+.nav > a.is-gold:hover, .header .tools-toggle:hover { color: var(--pro-strong); }
+.header-actions .btn-volt { color: #fff; border-color: rgba(255, 255, 255, 0.42); }
+.header-actions .btn-volt:hover { color: #fff; border-color: rgba(255, 255, 255, 0.8); }
 @keyframes ticker { to { transform: translate3d(-50%, 0, 0); } }
 
 /* --------------------------------------------------------------------------
@@ -717,7 +724,7 @@ figure.q .stars { position: absolute; top: 22px; right: 20px; font-size: 11px; l
   .tools { display: none; }
   .ticker { font-size: 12.5px; }
   .ticker-kicker { display: none; }
-  .ticker-group a { padding: 0 20px; }
+  .ticker-group a, .ticker-group .msg { padding: 0 20px; }
   .orbit-stage { height: 470px; margin: 0 calc(var(--gutter) * -1); }
   .orb { width: 118px; min-height: 84px; left: -59px; top: -42px; padding: 10px 6px; border-radius: 15px; gap: 6px; }
   .orb svg { width: 23px; height: 23px; }
